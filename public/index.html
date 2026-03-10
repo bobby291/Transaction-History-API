@@ -1,0 +1,88 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Transaction Table</title>
+ </head>
+ <body>
+    <h2>Transaction Table</h2>
+
+    <form id="transactionForm">
+
+        <input type="text" id="user" placeholder="User" required>
+
+        <input type="number" id="amount" placeholder="Amount" required>
+
+        <input type="text" id="type" placeholder="Credit/Debit" required>
+
+        <input type="text" id="status" placeholder="Status" required>
+
+        <button type="submit">Add Transaction</button>
+
+    </form>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+    
+    <script>
+    const API = "https://localhost:5000/api/transactions" 
+    async function loadTransactions() {
+    const res = await fetch(API)
+
+    const data = await res.json()
+
+    const table = document.getElementById("tableBody")
+    table.innerHTML=""
+    data.forEach(tx => {
+        const row =  `
+        <tr>
+            <td>${tx.id}</td>
+            <td>${tx.user}</td>
+            <td>${tx.amount}</td>
+            <td>${tx.type}</td>
+            <td>${tx.status}</td>
+        </tr>
+        `
+
+        table.innerHTML += row 
+    })
+    }
+
+    document.getElementById("transactionForm").addEventListener("submit", async(e)=>{
+        e.preventDefault()
+
+        const transaction = {
+            user: document.getElementById("user").value,
+            amount: document.getElementById("amount").value,
+            type: document.getElementById("type").value,
+            status: document.getElementById("status").value,
+        }
+
+        await fetch(API, {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body: JSON.stringify(transaction)
+        })
+        loadTransactions()
+    })
+
+        loadTransactions()
+    </script>
+ </body>
+ </html>

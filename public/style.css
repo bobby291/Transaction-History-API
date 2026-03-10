@@ -1,0 +1,35 @@
+body{
+    font-family: Arial;
+    padding: 40px;
+    background: #f4f4f4;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th, td{
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th{
+    background: #333;
+    color: white;
+}
+button{
+    padding: 8px 12px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+form{
+    margin-bottom: 20px;
+}
+input{
+    padding: 8px;
+    margin-right: 10px;
+}
